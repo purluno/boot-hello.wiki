@@ -31,9 +31,9 @@ sudo yum install -y gcc gcc-c++ openssl-devel zlib-devel
 
 ```bash
 ./configure \
-  -prefix=$HOME/apps/nginx-1.20.2 \
-  -with-http_ssl_module \
-  -with-pcre=../pcre-8.45
+  --prefix=$HOME/apps/nginx-1.20.2 \
+  --with-http_ssl_module \
+  --with-pcre=../pcre-8.45
 make
 mkdir -p ~/apps
 make install
