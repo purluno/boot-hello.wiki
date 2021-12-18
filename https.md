@@ -5,7 +5,6 @@
 ### 1.1. 소스코드 다운로드
 
 ```bash
-mkdir -p ~/apps
 mkdir -p ~/tmp
 cd ~/tmp
 wget https://nginx.org/download/nginx-1.20.2.tar.gz
@@ -36,6 +35,7 @@ sudo yum install -y gcc gcc-c++ openssl-devel zlib-devel
   -with-http_ssl_module \
   -with-pcre=../pcre-8.45
 make
+mkdir -p ~/apps
 make install
 ```
 
