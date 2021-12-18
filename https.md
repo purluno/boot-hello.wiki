@@ -1,8 +1,8 @@
 # HTTPS 프록시 구축하기
 
-## nginx 컴파일 및 설치
+## 1. nginx 컴파일 및 설치
 
-### 소스코드 다운로드
+### 1.1. 소스코드 다운로드
 
 ```bash
 mkdir -p ~/apps
@@ -12,7 +12,7 @@ wget https://nginx.org/download/nginx-1.20.2.tar.gz
 wget https://jaist.dl.sourceforge.net/project/pcre/pcre/8.45/pcre-8.45.tar.gz
 ```
 
-### 소스코드 압축 풀기
+### 1.2. 소스코드 압축 풀기
 
 ```bash
 mkdir -p ~/src
@@ -21,14 +21,14 @@ tar -xzvf ~/tmp/nginx-1.20.2.tar.gz
 tar -xzvf ~/tmp/pcre-8.45.tar.gz
 ```
 
-### 컴파일 도구 및 의존 라이브러리 설치
+### 1.3. 컴파일 도구 및 의존 라이브러리 설치
 
 ```bash
 cd ~/src/nginx-1.20.2
 sudo yum install -y gcc gcc-c++ openssl-devel zlib-devel
 ```
 
-### 빌드 및 설치
+### 1.4. 빌드 및 설치
 
 ```bash
 ./configure \
@@ -39,7 +39,7 @@ make
 make install
 ```
 
-### 실행 준비
+### 1.5. 실행 준비
 
 ```bash
 cd ~/apps
@@ -52,16 +52,18 @@ cd sbin
 sudo setcap cap_net_bind_service+epi nginx
 ```
 
-### PATH 경로에 추가
+### 1.6. PATH 경로에 추가
 
 ```
 mkdir -p ~/bin
 ln -sfn ~/apps/nginx/sbin/nginx ~/bin/
 ```
 
-## nginx.conf 작성
+## 2. nginx.conf 작성
 
-`$HOME`은 실제 경로로 치환할 것.
+`$HOME/apps/nginx/conf/nginx.conf`를 작성한다.
+
+아래 내용 중 `$HOME`은 실제 경로로 치환할 것.
 
 ```
 # vim: set sw=4 sta et ai:
@@ -98,11 +100,11 @@ http {
 }
 ```
 
-## 사설 서버인증서 만들기
+## 3. 사설 서버인증서 만들기
 
 [minica](https://github.com/jsha/minica)를 이용한 서버인증서 만들기
 
-### Go 설치
+### 3.1. Go 설치
 
 ```bash
 cd ~/tmp
@@ -113,20 +115,20 @@ mv go go-1.17.5
 ln -sfn go-1.17.5 go
 ```
 
-### Go: PATH 경로에 추가
+### 3.2. Go: PATH 경로에 추가
 
 ```bash
 mkdir -p ~/bin
 ln -sfn ~/apps/go/bin/* ~/bin/
 ```
 
-### minica 설치
+### 3.3. minica 설치
 
 ```bash
 go install github.com/jsha/minica@latest
 ```
 
-### minica: PATH 경로에 추가
+### 3.4. minica: PATH 경로에 추가
 
 `.profile` 또는 `.bash_profile`에 다음 구문 추가
 
@@ -134,7 +136,7 @@ go install github.com/jsha/minica@latest
 export PATH=$PATH:$HOME/go/bin
 ```
 
-### 서버인증서 및 비밀키 생성
+### 3.5. 서버인증서 및 비밀키 생성
 
 ```bash
 mkdir -p ~/etc/minica
@@ -142,14 +144,14 @@ cd ~/etc/minica
 minica -domains 'some.example.com'
 ```
 
-### nginx용 인증서-비밀키 병합
+### 3.6. nginx용 인증서-비밀키 병합
 
 ```bash
 cd ~/etc
 cat minica/some.example.com/cert.pem minica/minica.pem minica/some.example.com/key.pem > cert.pem
 ```
 
-## nginx 설정 테스트 및 실행
+## 4. nginx 설정 테스트 및 실행
 
 설정 테스트:
 ```bash
@@ -168,7 +170,7 @@ user  22056 22055  0 08:37 ?        00:00:00 nginx: worker process
 $
 ```
 
-## 동작 테스트
+## 5. 동작 테스트
 
 ```bash
 $ curl -k https://some.example.com/hello
